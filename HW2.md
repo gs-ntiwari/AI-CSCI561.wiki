@@ -43,11 +43,19 @@ Next 16 lines: Description of the game board, with 16 lines of 16 symbols each:
 § W for a grid cell occupied by a white piece § B for a grid cell occupied by a black piece § . (a dot) for an empty grid cell
 
 ## Code Description
-CellType - Enum to store the value of each cell
-Coordinate - class to store the current position for each piece.
-GameState - identifies what is the current state, what will be valid moves from this state, the evaluates the state and decide what move to take.
-Input - Class to store all input values
-MoveType - Enum to store the move type - Jump/Adjacent
-Path - Keeps the track of what move is taken to reach a specific Game State.
-HomeWork - the starting point for one run of gameplay given current state.
-MasterAgent - to setup and simulate a game play.
+### CellType 
+Enum to store the value of each cell
+### Coordinate 
+class to store the current position for each piece.
+### GameState 
+identifies what is the current state, what will be valid moves from this state, the evaluates the state and decide what move to take.
+### Input 
+Class to store all input values
+### MoveType 
+Enum to store the move type - Jump/Adjacent
+### Path 
+Keeps the track of what move is taken to reach a specific Game State.
+### HomeWork 
+the starting point for one run of gameplay given the current state.
+### MasterAgent 
+to setup and simulate gameplay.
