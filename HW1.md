@@ -5,10 +5,10 @@ The input of our program includes a topographical map of the mission site, plus 
 
 The rover is not designed to climb across steep hills and thus moving to a neighboring cell which requires the rover to climb up or down a surface which is steeper than a particular threshold value is not allowed. This maximum slope (expressed as a difference in Z elevation between adjacent cells) will be given as an input along with the topographical map.
 
-###Search for the optimal paths
+### Search for the optimal paths
 Our task is to move the rover from its landing site to one of the target sites for experiments and soil sampling. For an ideal rover that can cross every place, usually the shortest geometrical path is defined as the optimal path; however, since in this project we have some operational concerns, our objective is first to avoid steep areas and thus we want to minimize the path from A to B under those constraints. Thus, our goal is, roughly, finding the shortest path among the safe paths. What defines the safety of a path is the maximum slope between any two adjacent cells along that path.
 
-###Problem definition details
+### Problem definition details
 You will write a program that will take an input file that describes the terrain map, landing site, target sites, and characteristics of the robot. For each target site, you should find the optimal (shortest) safe path from the landing site to that target. A path is composed of a sequence of elementary moves. Each elementary move consists of moving the rover to one of its 8 neighbors. To find the solution you will use the following algorithms:
 - Breadth-first search (BFS)
 - Uniform-cost search (UCS)
@@ -16,7 +16,7 @@ You will write a program that will take an input file that describes the terrain
 
 The algorithm should return an optimal path, that is, with shortest possible operational path length. Operational path length is further described below and is not equal to geometric path length. If an optimal path cannot be found, your algorithm should return “FAIL” as further described below.
 
-###Terrain map
+### Terrain map
 We assume a terrain map that is specified as follows:
 A matrix with H rows (where H is a strictly positive integer) and W columns (W is also a strictly positive integer) will be given, with a Z elevation value (an integer number, to avoid rounding problems) specified in every cell of the WxH map. For example:
 10 20 30
@@ -30,7 +30,7 @@ When running UCS, you should compute unit path costs in 2D. Assume that cells’
 - A* search (A*).
 When running A*, you should compute an approximate integer unit path cost of each move in 3D, by summing the horizontal move distance as in the UCS case (unit cost of 10 when moving North to South or East to West, and unit cost of 14 when moving diagonally), plus the absolute difference in elevation between the two cells. For example, moving diagonally from one cell with Z=20 to adjacent North-East cell with elevation Z=18 would cost 14+|20-18|=16. Moving from a cell with Z=-23 to adjacent cell to the West with Z=-30 would cost 10+|-23+30|=17. You need to design an admissible heuristic for A* for this problem.
 
-##Input
+## Input
 
 The file input.txt in the current directory of your program will be formatted as follows:
 First line: Instruction of which algorithm to use, as a string: BFS, UCS or A*
